@@ -1,0 +1,39 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background: rgb(222, 247, 255);
+}
+
+.container{
+    display: flex;
+    justify-content: center;
+    margin: 100px 20px;
+}
+
+.container div{
+    border: 2px solid orange;
+    padding: 30px 10px;
+    width: 100%;
+    margin: 5px;
+    border-radius: 8px;
+    background: white;
+}
+
+div h3{
+    color: brown;
+}
+p{
+    text-align: justify;
+    letter-spacing: 1px;
+}
+
+.container div:hover{
+    background: transparent;
+}
+.container div:hover p{
+    text-shadow: 5px 5px 5px rgb(71, 156, 253);
+}
