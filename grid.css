@@ -1,48 +1,59 @@
-*{
-    margin: 0;
-    padding: 0;
-}
-h1{
-    text-align: center;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.container{
-    width: 90vw;
-    margin: auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: auto 1fr 1fr 200px; 
-    gap: 10px;
+h1 {
+  text-align: center;
 }
 
-.container .box:first-child {
-  grid-column: 1 / -1;
+/* Mobile-first: 1 column stack */
+.container {
+  width: 90vw;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
 }
 
-.container .box:last-child {
-  grid-column: 1 / -1;
+.box {
+  padding: 20px;
+  border: 2px solid rgb(88, 0, 88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
 }
 
-.container .box:nth-child(2) {
-  grid-column: 1;
-  grid-row: 2 / 4;
-}
-
-/* Right sidebar (box4): spans rows 2 & 3 */
-.container .box:nth-child(4) {
-  grid-column: 3;
-  grid-row: 2 / 4;
-}
 .container .box:nth-child(6) {
-  grid-column: 1 / -1;
-  grid-row: 4;
+  min-height: 150px; /* Keeps box6 taller on mobile too */
 }
 
-.box{
-    padding: 20px;
-    border: 2px solid rgb(88, 0, 88);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 5px;
+/* Tablet & Desktop (768px and up): 3-column layout */
+@media (min-width: 576px) {
+  .container {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto 1fr 1fr 200px auto;
+  }
+
+  .container .box:first-child,
+  .container .box:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .container .box:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2 / 4;
+  }
+
+  .container .box:nth-child(4) {
+    grid-column: 3;
+    grid-row: 2 / 4;
+  }
+
+  .container .box:nth-child(6) {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
 }
